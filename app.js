@@ -25,8 +25,8 @@ function loginView(msg = "") {
   $("#go").onclick = async () => { const { error } = await sb.auth.signInWithPassword({ email: $("#em").value, password: $("#pw").value }); error ? loginView(t("bad")) : boot(); };
 }
 function shell() {
-  const t = Object.entries(tabs).filter(([k]) => me.role === "admin" || !["users"].includes(k));
-  root.innerHTML = `<header><b>${t("app")}</b><span><button id="lg">${t("lang")}</button> ${esc(me.full_name || "")} (${me.role}) <button id="lo">${t("out")}</button></span></header><nav>${t.map(([k]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${t(k)}</button>`).join("")}</nav><main id="m"></main>`;
+  const vis = Object.entries(tabs).filter(([k]) => me.role === "admin" || !["users"].includes(k));
+  root.innerHTML = `<header><b>${t("app")}</b><span><button id="lg">${t("lang")}</button> ${esc(me.full_name || "")} (${me.role}) <button id="lo">${t("out")}</button></span></header><nav>${vis.map(([k]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${t(k)}</button>`).join("")}</nav><main id="m"></main>`;
   $("#lo").onclick = out; $("#lg").onclick = toggleLang;
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab = b.dataset.t; shell(); });
   ({ dash, products: crud("products", ["sku", "name", "unit", "buy_price", "sell_price", "min_stock"], "Produit"), customers: crud("customers", ["name", "phone", "email", "address", "ice"], "Client"), wh: crud("warehouses", ["name", "city"], "Dépôt", true), settings: settingsView, users: usersView })[tab]();
@@ -63,4 +63,7 @@ async function usersView() {
   $("#m").innerHTML = `<div class="card"><b>${t("users")}</b><table>${data.map(u => `<tr><td>${esc(u.full_name)}</td><td>${u.role}</td></tr>`).join("")}</table></div><div class="card">${t("usersnote")}</div>`;
 }
 sb.auth.onAuthStateChange(() => { });
-boot();
+const showErr = e => { root.innerHTML = '<div class="card login"><b>Erreur / خطأ</b><p class="err">' + esc(e && e.message || e) + '</p><button class="pri" id="rl">Recharger</button> <button id="lo2">Sortir</button></div>'; $("#rl").onclick = () => location.reload(); $("#lo2").onclick = async () => { try { await sb.auth.signOut(); } catch (_) {} location.reload(); }; };
+window.addEventListener("error", e => showErr(e.error || e.message));
+window.addEventListener("unhandledrejection", e => showErr(e.reason));
+boot().catch(showErr);
