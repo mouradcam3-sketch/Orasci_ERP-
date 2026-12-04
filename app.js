@@ -1,6 +1,6 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
-const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { lock: async (n, t, fn) => await fn() } });
+const trace = []; const step = x => { trace.push(x); console.log("step", x); };
 const $ = s => document.querySelector(s), root = $("#root");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const D={fr:{dash:"Tableau de bord",products:"Produits",customers:"Clients",wh:"Dépôts",settings:"Paramètres",users:"Utilisateurs",app:"Compta & Stock",out:"Sortir",login:"Connexion",email:"Email",pw:"Mot de passe",enter:"Entrer",bad:"Email ou mot de passe incorrect",add:"Ajouter",del:"Supprimer ?",save:"Enregistrer",saved:"Enregistré",company:"Société",pay:"Modes de paiement",newpay:"Nouveau mode",logo:"Logo",stamp:"Cachet",later:"Stock, ventes, dépenses : phases suivantes.",name:"Nom",phone:"Téléphone",address:"Adresse",city:"Ville",sku:"Référence",unit:"Unité",buy_price:"Prix d'achat",sell_price:"Prix de vente",min_stock:"Stock minimum",company_name:"Nom de la société",currency:"Devise",vat_rate:"TVA %",if_no:"IF",usersnote:"Création d'utilisateurs depuis l'app : étape suivante. Pour l'instant, l'admin les crée dans Supabase > Authentication.",noprofile:"Compte sans profil. Contactez l'admin.",lang:"عربي"},
@@ -12,10 +12,12 @@ const toggleLang=()=>{lang=lang==="fr"?"ar":"fr";localStorage.setItem("lang",lan
 let me = null, tab = "dash";
 const tabs = { dash:1, products:1, customers:1, wh:1, settings:1, users:1 };
 async function boot() {
-  const { data: { session } } = await sb.auth.getSession();
+  step("boot");
+  root.innerHTML = "<div class=\"card login\">Chargement...</div>";
+  step("getSession"); const { data: { session } } = await sb.auth.getSession(); step("session=" + !!session);
   if (!session) return loginView();
-  const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
-  me = data; if (!me) { root.innerHTML = `<div class="card login">${t("noprofile")}<br><button class="pri" id="lo">${t("out")}</button></div>`; $("#lo").onclick = out; return; }
+  step("profile"); const { data, error: perr } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
+  step("profile=" + !!data + (perr ? " err=" + perr.message : "")); me = data; if (!me) { root.innerHTML = `<div class="card login">${t("noprofile")}<br><button class="pri" id="lo">${t("out")}</button></div>`; $("#lo").onclick = out; return; }
   shell();
 }
 const out = async () => { await sb.auth.signOut(); boot(); };
@@ -67,3 +69,4 @@ const showErr = e => { root.innerHTML = '<div class="card login"><b>Erreur / خ�
 window.addEventListener("error", e => showErr(e.error || e.message));
 window.addEventListener("unhandledrejection", e => showErr(e.reason));
 boot().catch(showErr);
+setTimeout(() => { if (!document.querySelector("header, .login input")) showErr("Délai dépassé (le chargement est bloqué)"); }, 10000);
