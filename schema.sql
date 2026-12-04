@@ -20,5 +20,18 @@ create policy w_read on warehouses for select to authenticated using (true);
 create policy w_admin on warehouses for all to authenticated using (is_admin()) with check (is_admin());
 create policy pr_all on products for all to authenticated using (true) with check (true);
 create policy c_all on customers for all to authenticated using (true) with check (true);
+
+-- Explicit grants (work whether or not "auto grant" was ticked at project creation)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function is_admin() to authenticated;
+-- Storage: logo and stamp bucket (public read, admin write)
+insert into storage.buckets(id,name,public) values ('branding','branding',true) on conflict (id) do nothing;
+create policy b_read on storage.objects for select using (bucket_id='branding');
+create policy b_admin_ins on storage.objects for insert to authenticated with check (bucket_id='branding' and is_admin());
+create policy b_admin_upd on storage.objects for update to authenticated using (bucket_id='branding' and is_admin());
+create policy b_admin_del on storage.objects for delete to authenticated using (bucket_id='branding' and is_admin());
+
 -- first admin: after creating your user in Auth > Users, run:
 -- insert into profiles(id,full_name,role) select id,'Admin','admin' from auth.users where email='YOUR_EMAIL';
