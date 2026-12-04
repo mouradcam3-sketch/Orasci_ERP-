@@ -1,5 +1,6 @@
 import { sb, $, $$, esc, t, money, qty, fdate, today, range, must, toast } from "./core.js";
 import { M, loadMaster, stockOf, rangeBar, bindRange } from "./ui.js";
+import { checklist } from "./extras.js";
 import { docForm, paymentForm, customerQuickAdd, productQuickAdd } from "./docs.js";
 function chart(months) {
   const W = 640, H = 230, p = 30, n = months.length, max = Math.max(1, ...months.flatMap(m => [m.sales, m.purchases, m.expenses])); const bw = (W - p * 2) / n;
@@ -17,7 +18,7 @@ export async function dashPage(el, st = {}, nav) {
     const low = M.products.filter(p => p.active !== false && Number(p.min_stock) > 0 && stockOf(p.id) <= Number(p.min_stock));
     const res = Number(s.sales_ht) - Number(s.purchases_ht) - Number(s.expenses) + Number(s.other_income);
     el.innerHTML = `<div class="tb">${rangeBar(st)}<span class="grow"></span><button class="pri" data-q="facture">+ ${t("facture_1")}</button><button class="sec" data-q="devis">+ ${t("devis_1")}</button><button class="sec" data-q="client">+ ${t("client")}</button><button class="sec" data-q="produit">+ ${t("product")}</button><button class="sec" data-q="paiement">+ ${t("pay")}</button></div>
-     <div class="cards">${k(t("sales_ht"), s.sales_ht)}${k(t("purchases_ht"), s.purchases_ht)}${k(t("expenses"), s.expenses)}${k(t("incomes"), s.other_income)}${k(t("cash_in"), s.cash_in, "pos")}${k(t("cash_out"), s.cash_out)}${k(t("balance_act"), res, res < 0 ? "neg" : "pos")}</div>
+     ${checklist()}<div class="cards">${k(t("sales_ht"), s.sales_ht)}${k(t("purchases_ht"), s.purchases_ht)}${k(t("expenses"), s.expenses)}${k(t("incomes"), s.other_income)}${k(t("cash_in"), s.cash_in, "pos")}${k(t("cash_out"), s.cash_out)}${k(t("balance_act"), res, res < 0 ? "neg" : "pos")}</div>
      <div class="cards">${k(t("receivables"), s.receivables)}${k(t("overdue"), s.overdue, Number(s.overdue) > 0 ? "neg" : "")}${k(t("payables"), s.payables)}${k(t("stock_value"), s.stock_value)}</div>
      <div class="card"><h3>${t("last12")}</h3>${chart(s.months)}</div>
      <div class="two"><div class="card"><h3>${t("top_customers")}</h3><table><tbody>${s.top_customers.map(c => `<tr><td>${esc(c.name)}</td><td class="r">${money(c.total)}</td></tr>`).join("") || `<tr><td class="empty">${t("none")}</td></tr>`}</tbody></table></div>

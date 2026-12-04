@@ -37,6 +37,7 @@ const D = {
   transfert: ["Bons de transfert", "سندات التحويل"], achat: ["Bons d'achat", "سندات الشراء"],
   devis_1: ["Devis", "عرض ثمن"], bc_1: ["Bon de commande", "طلبية"], bl_1: ["Bon de livraison", "سند تسليم"], facture_1: ["Facture", "فاتورة"], avoir_1: ["Avoir", "إشعار دائن"], transfert_1: ["Bon de transfert", "سند تحويل"], achat_1: ["Bon d'achat", "سند شراء"],
   top_customers: ["Meilleurs clients", "أفضل الزبناء"], top_products: ["Meilleurs produits", "أفضل المنتجات"], last12: ["12 derniers mois", "آخر 12 شهرا"], balance_act: ["Solde d'activité", "رصيد النشاط"], migrate_title: ["Mise à jour de la base de données requise", "مطلوب تحديث قاعدة البيانات"], recheck: ["Revérifier", "إعادة الفحص"],
+  help: ["Aide", "مساعدة"],
   add: ["Ajouter", "إضافة"], new: ["Nouveau", "جديد"], save: ["Enregistrer", "حفظ"], cancel: ["Annuler", "إلغاء"], close: ["Fermer", "إغلاق"], delete: ["Supprimer", "حذف"], edit: ["Modifier", "تعديل"],
   search: ["Rechercher...", "بحث..."], total: ["Total", "المجموع"], actions: ["Actions", "إجراءات"], yes_confirm: ["Confirmer ?", "تأكيد؟"], saved: ["Enregistré", "تم الحفظ"],
   csv: ["CSV", "CSV"], excel: ["Excel", "Excel"], pdf: ["PDF", "PDF"], print: ["Imprimer", "طباعة"], download: ["Télécharger", "تحميل"], export: ["Exporter", "تصدير"],

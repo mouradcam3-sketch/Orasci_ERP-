@@ -26,3 +26,8 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:0;padding:8px 12px}b
 
 .kpi,td.r,.tot b,.tot div{direction:ltr;unicode-bidi:isolate}[dir=rtl] .kpi{text-align:right}[dir=rtl] .tot{align-items:flex-start}
 .mig{max-width:640px;margin:8vh auto}.mig ol{line-height:1.8}.mig code{background:#eef;padding:2px 6px;border-radius:4px;word-break:break-all}
+
+.gsw{position:relative;flex:1;max-width:380px;margin-inline:8px}.gsw input{width:100%}#gsr{position:absolute;top:100%;inset-inline:0;background:#fff;border:1px solid #dde;border-radius:8px;box-shadow:0 8px 24px #0002;z-index:60;max-height:50vh;overflow:auto}#gsr a,#gsr .none{display:block;padding:8px 12px;cursor:pointer;border-bottom:1px solid #f0f0f5}#gsr a:hover{background:#eef3ff}#gsr small{color:#667;margin-inline-end:6px;text-transform:uppercase}
+.chk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:8px}.chk-list a{text-decoration:none;padding:6px 10px;border-radius:6px;background:#f6f7fb;color:#223}.chk-list a.ok{color:#15803d}.chk-list a.ko{color:#b45309;font-weight:600}
+.help h3{margin:14px 0 4px}.help p{margin:0;line-height:1.6;max-width:820px}
+@media print{@page{size:A4;margin:12mm}aside,header,.tb,.tabs,.exp,button,.gsw{display:none!important}.main,main{margin:0!important;padding:0!important}body{background:#fff}.card{box-shadow:none!important;border:0!important}table{font-size:11px}}

@@ -4,8 +4,9 @@ import { docsPage } from "./docs.js";
 import { partyPage, productsPage, stockPage, paymentsPage, simpleCrud, expensesCfg, incomesCfg, bankPage, customsPage, settingsPage, usersPage } from "./pages.js";
 import { reportsPage } from "./reports.js";
 import { dashPage } from "./dash.js";
+import { helpPage, initSearch } from "./extras.js";
 const root = $("#root"); const trace = []; const step = x => { trace.push(x); console.log("step", x); };
-const NAV = [["dash", "📊"], ["sales", "🧾"], ["purchases", "🛒"], ["customers", "👥"], ["suppliers", "🏭"], ["products", "📦"], ["stock", "🏬"], ["payments", "💳"], ["expenses", "💸"], ["incomes", "💰"], ["bank", "🏦"], ["customs", "🛃"], ["reports", "📈"], ["settings", "⚙️"], ["users", "🔑"]];
+const NAV = [["dash", "📊"], ["sales", "🧾"], ["purchases", "🛒"], ["customers", "👥"], ["suppliers", "🏭"], ["products", "📦"], ["stock", "🏬"], ["payments", "💳"], ["expenses", "💸"], ["incomes", "💰"], ["bank", "🏦"], ["customs", "🛃"], ["reports", "📈"], ["settings", "⚙️"], ["users", "🔑"], ["help", "❓"]];
 const state = {};
 const out = async () => { await sb.auth.signOut(); location.hash = ""; boot(); };
 const toggleLang = () => { setLang(getLang() === "fr" ? "ar" : "fr"); boot(); };
@@ -34,8 +35,8 @@ function loginView(msg = "") {
 function shell() {
   const items = NAV.filter(([k]) => k !== "users" || M.me.role === "admin");
   root.innerHTML = `<div class="app"><aside id="side"><div class="brand">${M.settings.logo_url ? `<img src="${esc(M.settings.logo_url)}">` : ""}<b>${esc(M.settings.company_name || t("app"))}</b></div><nav>${items.map(([k, ic]) => `<a href="#/${k}" data-n="${k}"><span>${ic}</span> ${t(k)}</a>`).join("")}</nav></aside>
-   <div class="main"><header><button id="burger">☰</button><span class="grow"></span><span class="who">${esc(M.me.full_name || M.me.email || "")} (${M.me.role})</span><button id="lg" class="sec">${t("lang")}</button><button id="lo" class="sec">${t("logout")}</button></header><main id="page"></main></div></div>`;
-  $("#lg").onclick = toggleLang; $("#lo").onclick = out; $("#burger").onclick = () => $("#side").classList.toggle("open");
+   <div class="main"><header><button id="burger">☰</button><div class="gsw"><input id="gs" placeholder="${t("search_ph")}" autocomplete="off"><div id="gsr"></div></div><span class="grow"></span><span class="who">${esc(M.me.full_name || M.me.email || "")} (${M.me.role})</span><button id="lg" class="sec">${t("lang")}</button><button id="lo" class="sec">${t("logout")}</button></header><main id="page"></main></div></div>`;
+  initSearch(); $("#lg").onclick = toggleLang; $("#lo").onclick = out; $("#burger").onclick = () => $("#side").classList.toggle("open");
   $("#side").onclick = e => { if (e.target.closest("a")) $("#side").classList.remove("open"); };
 }
 async function route() {
@@ -58,6 +59,7 @@ async function route() {
     else if (page === "customs") await customsPage(pc);
     else if (page === "reports") await reportsPage(pc, S);
     else if (page === "settings") await settingsPage(pc);
+    else if (page === "help") helpPage(pc);
     else if (page === "users" && M.me.role === "admin") await usersPage(pc);
   } catch (e) { pc.innerHTML = `<div class="card err">${esc(e.message || e)}</div>`; console.error(e); }
 }
