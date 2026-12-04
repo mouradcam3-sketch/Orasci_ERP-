@@ -1,2 +1,2 @@
-export const SUPABASE_URL = "PASTE_PROJECT_URL";
-export const SUPABASE_ANON_KEY = "PASTE_ANON_PUBLIC_KEY";
+export const SUPABASE_URL = "https://ugdawxbrgccimjmbgcyc.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_cK58Yv1KwF3Wbc_CpFrHpg_lREJDGhH";
