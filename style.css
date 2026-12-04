@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1c1f26}
+header{background:#14213d;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#fff;border-bottom:1px solid #ddd}
+nav button{border:0;background:#e8eaf0;padding:8px 12px;border-radius:8px;white-space:nowrap}nav button.on{background:#14213d;color:#fff}
+main{padding:12px;max-width:900px;margin:auto}.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+input,select,textarea{width:100%;padding:9px;margin:4px 0 8px;border:1px solid #ccd;border-radius:8px}
+button.pri{background:#2a6df4;color:#fff;border:0;padding:10px 14px;border-radius:8px}button.del{background:#d33;color:#fff;border:0;border-radius:6px;padding:4px 8px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{font-size:24px;font-weight:700}
+.login{max-width:340px;margin:12vh auto}.err{color:#c00}
